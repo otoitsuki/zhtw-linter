@@ -1,6 +1,6 @@
 # zhtw-linter — pi Skill
 
-正體中文校正 Skill，供 [pi coding agent](https://github.com/mariozechner/pi-coding-agent) 使用。
+正體中文校正指令集，供 AI 編程助手使用（支援 [pi](https://github.com/mariozechner/pi-coding-agent)、[Claude Code](https://docs.anthropic.com/en/docs/claude-code)、[Cursor](https://www.cursor.com/)）。
 
 自動偵測並修正 AI 生成的中文文字中常見的大陸用語滲透問題，包括：
 
@@ -12,6 +12,8 @@
 - **簡體轉正體**（S2T）：字元轉換 + 詞彙正規化一步完成
 
 ## 安裝
+
+### pi
 
 將 `SKILL.md` 複製到 pi 的 skills 目錄：
 
@@ -41,9 +43,38 @@ cd zhtw-mcp
 make && make install
 ```
 
+### Claude Code
+
+將 `SKILL.md` 的內容加入 Claude Code 的自訂指令中：
+
+```bash
+# 方法一：加到使用者級指令（所有專案生效）
+cat SKILL.md >> ~/.claude/CLAUDE.md
+
+# 方法二：加到專案級指令（僅當前專案生效）
+cat SKILL.md >> CLAUDE.md
+```
+
+> **提示**：若尚未安裝 `zhtw-mcp` CLI，Claude Code 會根據指令中的自動安裝流程自行編譯安裝。
+
+### Cursor
+
+將 `SKILL.md` 的內容加入 Cursor 的 Rules 中：
+
+```bash
+# 方法一：加到使用者級 Rules（所有專案生效）
+cat SKILL.md >> ~/.cursor/rules/zhtw-linter.md
+
+# 方法二：加到專案級 Rules（僅當前專案生效）
+mkdir -p .cursor/rules
+cat SKILL.md >> .cursor/rules/zhtw-linter.md
+```
+
+> **提示**：若尚未安裝 `zhtw-mcp` CLI，Cursor 會根據指令中的自動安裝流程自行編譯安裝。
+
 ## 使用方式
 
-安裝完成後，在 pi 中直接對話即可觸發：
+安裝完成後，在 AI 編程助手中直接對話即可觸發：
 
 ```
 > 幫我校正這個檔案的中文
@@ -85,9 +116,9 @@ zhtw-mcp lint file.md --profile strict_moe
 
 ## 原始來源
 
-此 Skill 基於 **[sysprog21/zhtw-mcp](https://github.com/sysprog21/zhtw-mcp)** 建構，該專案由國立成功大學開發維護。
+此專案基於 **[sysprog21/zhtw-mcp](https://github.com/sysprog21/zhtw-mcp)** 建構。
 
-zhtw-mcp 是一個依據台灣教育部標準的正體中文語言校正器，內建 1100+ 條詞彙規則及 15 條大小寫規則，涵蓋：
+zhtw-mcp 是一個依據台灣教育部標準的正體中文語言校正器，內建 1200+ 條詞彙規則及 15 條大小寫規則，涵蓋：
 
 - [《重訂標點符號手冊》修訂版](https://language.moe.gov.tw/001/upload/files/site_content/m0001/hau/c2.htm) — 標點符號
 - [《國字標準字體》](https://language.moe.gov.tw/001/Upload/files/SITE_CONTENT/M0001/STD/F4.HTML) — 字形標準
@@ -95,8 +126,4 @@ zhtw-mcp 是一個依據台灣教育部標準的正體中文語言校正器，�
 
 ## 授權條款
 
-本專案為 [sysprog21/zhtw-mcp](https://github.com/sysprog21/zhtw-mcp) 的衍生作品，採用 **MIT License** 授權。
-
-原始著作權歸屬國立成功大學（National Cheng Kung University, Taiwan）。
-
-完整授權條款請參閱 [LICENSE](./LICENSE) 檔案。
+本專案採用 **MIT License** 授權，完整條款請參閱 [LICENSE](./LICENSE)。
