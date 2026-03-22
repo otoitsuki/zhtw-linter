@@ -1,6 +1,6 @@
 # zhtw-linter — pi Skill
 
-正體中文校正指令集，供 AI 編程助手使用（支援 [pi](https://github.com/mariozechner/pi-coding-agent)、[Claude Code](https://docs.anthropic.com/en/docs/claude-code)、[Cursor](https://www.cursor.com/)）。
+正體中文校正指令集，供 AI 程式助手使用（支援 [pi](https://github.com/mariozechner/pi-coding-agent)、[Claude Code](https://docs.anthropic.com/en/docs/claude-code)、[Cursor](https://www.cursor.com/)）。
 
 自動偵測並修正 AI 生成的中文文字中常見的大陸用語滲透問題，包括：
 
@@ -74,7 +74,7 @@ cat SKILL.md >> .cursor/rules/zhtw-linter.md
 
 ## 使用方式
 
-安裝完成後，在 AI 編程助手中直接對話即可觸發：
+安裝完成後，在 AI 程式助手中直接對話即可觸發：
 
 ```
 > 幫我校正這個檔案的中文
