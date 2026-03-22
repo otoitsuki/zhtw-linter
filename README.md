@@ -116,9 +116,9 @@ zhtw-mcp lint file.md --profile strict_moe
 
 ## 原始來源
 
-此專案基於 **[sysprog21/zhtw-mcp](https://github.com/sysprog21/zhtw-mcp)** 建構。
+底層工具是 **[sysprog21/zhtw-mcp](https://github.com/sysprog21/zhtw-mcp)**——依台灣教育部標準打造的正體中文校正器，編入 1200+ 條詞彙規則和 15 條大小寫規則。
 
-zhtw-mcp 是一個依據台灣教育部標準的正體中文語言校正器，內建 1200+ 條詞彙規則及 15 條大小寫規則，涵蓋：
+規則依據：
 
 - [《重訂標點符號手冊》修訂版](https://language.moe.gov.tw/001/upload/files/site_content/m0001/hau/c2.htm) — 標點符號
 - [《國字標準字體》](https://language.moe.gov.tw/001/Upload/files/SITE_CONTENT/M0001/STD/F4.HTML) — 字形標準
